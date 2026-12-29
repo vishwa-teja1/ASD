@@ -4,7 +4,7 @@ import { useApp } from '../context/AppContext';
 import type { NavSection } from '../types';
 
 export function Navbar() {
-  const { activeSection, setActiveSection, user } = useApp();
+  const { activeSection, setActiveSection } = useApp();
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const navItems: { id: NavSection; label: string }[] = [
