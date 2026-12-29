@@ -1,0 +1,38 @@
+services:
+  - type: web
+    name: asd-assistance-backend
+    runtime: node
+    rootDir: backend
+    plan: free
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: 22.16.0
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false
+      - key: ALLOWED_ORIGINS
+        value: https://asd-assistance.vercel.app
+
+  - type: web
+    name: asd-assistance-ml
+    runtime: python
+    rootDir: ml_service
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.2
+      - key: ALLOWED_ORIGINS
+        value: https://asd-assistance.vercel.app
+      - key: MODEL_ARTIFACT_PATH
+        value: artifacts/model_bundle.joblib
+      - key: METRICS_ARTIFACT_PATH
+        value: artifacts/metrics.json

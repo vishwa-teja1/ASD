@@ -109,12 +109,27 @@ npm run dev
 
 ---
 
-## 7. Deployment Guide
+## 7. Deployment Guide (Render + Supabase + Vercel)
 
-- **Database (Supabase):** Run `database/schema.sql` in the Supabase SQL Editor to create tables and Row-Level Security (RLS) policies. Set `DATABASE_URL` in `backend/.env`.
-- **Backend (Render / Railway / Fly.io):** Deploy `backend/` with `npm start` and set `PORT`, `JWT_SECRET`, `DATABASE_URL`, `ALLOWED_ORIGINS`.
-- **ML Service (Render / Railway):** Deploy `ml_service/` with `uvicorn app:app --host 0.0.0.0 --port $PORT`.
-- **Frontend (Vercel):** Deploy `frontend/` with `VITE_API_BASE_URL` and `VITE_ML_API_BASE_URL` pointing to your live backend and ML URLs (`frontend/vercel.json` is included).
+The root `render.yaml` defines the Node backend and Python ML service. The trained
+`ml_service/artifacts/model_bundle.joblib` is included so the deployed ML service
+can load the model; the source CSV and local SQLite database remain excluded.
+
+1. **Database (Supabase):** Create a project and run `database/schema.sql` in its
+   SQL Editor. Copy the database connection string from the project settings.
+2. **APIs (Render):** Create a Blueprint from this GitHub repository and select
+   the root `render.yaml`. When prompted, set `DATABASE_URL` to the Supabase
+   connection string. Render generates `JWT_SECRET` and deploys both services.
+   Wait for both `/health` checks to pass and copy their public service URLs.
+3. **Frontend (Vercel):** In the `asd-assistance` project’s Environment Variables,
+   set `VITE_API_BASE_URL` to the backend URL and `VITE_ML_API_BASE_URL` to the
+   ML service URL. Apply them to Production, then redeploy the frontend.
+4. **Verify:** Open `/health` on both services and `/api/model/status` on the ML
+   service. The status should report the model as configured.
+
+The Render Blueprint uses free-tier services, which may sleep when idle and take
+longer to respond on the first request. The frontend will not fetch production
+data until its two Vercel API URL variables are set and redeployed.
 
 ---
 

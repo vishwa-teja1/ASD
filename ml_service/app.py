@@ -47,7 +47,7 @@ class ScreeningInput(BaseModel):
     A8_Score: Literal[0, 1]
     A9_Score: Literal[0, 1]
     A10_Score: Literal[0, 1]
-    age: int = Field(..., ge=1, le=120)
+    age: int = Field(..., ge=18, le=120)
     gender: Literal["m", "f"]
     jundice: Literal["yes", "no"]
     austim: Literal["yes", "no"]

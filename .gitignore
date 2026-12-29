@@ -28,6 +28,7 @@ ml_service/.env
 
 # ML artifacts (trained models & local datasets)
 ml_service/artifacts/*.joblib
+!ml_service/artifacts/model_bundle.joblib
 ml_service/data/*.csv
 
 # OS & IDE
