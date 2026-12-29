@@ -1,0 +1,153 @@
+{
+  "selected_model": "logistic_regression",
+  "model_version": "1.0.0",
+  "candidates": {
+    "logistic_regression": {
+      "validation": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "roc_auc": 1.0,
+        "brier_score": 0.005055241212962809,
+        "confusion_matrix": [
+          [
+            83,
+            0
+          ],
+          [
+            0,
+            30
+          ]
+        ]
+      },
+      "test": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "roc_auc": 1.0,
+        "brier_score": 0.009450711612397234,
+        "confusion_matrix": [
+          [
+            103,
+            0
+          ],
+          [
+            0,
+            38
+          ]
+        ]
+      }
+    },
+    "decision_tree": {
+      "validation": {
+        "accuracy": 0.911504424778761,
+        "precision": 0.8571428571428571,
+        "recall": 0.8,
+        "f1_score": 0.8275862068965517,
+        "roc_auc": 0.8987951807228917,
+        "brier_score": 0.08171725202802362,
+        "confusion_matrix": [
+          [
+            79,
+            4
+          ],
+          [
+            6,
+            24
+          ]
+        ]
+      }
+    },
+    "random_forest": {
+      "validation": {
+        "accuracy": 0.9911504424778761,
+        "precision": 1.0,
+        "recall": 0.9666666666666667,
+        "f1_score": 0.9830508474576272,
+        "roc_auc": 1.0,
+        "brier_score": 0.0285543614758884,
+        "confusion_matrix": [
+          [
+            83,
+            0
+          ],
+          [
+            1,
+            29
+          ]
+        ]
+      }
+    }
+  },
+  "global_importance": [
+    {
+      "feature": "num__A5_Score",
+      "mean_abs_shap": 1.7291664925380315
+    },
+    {
+      "feature": "num__A4_Score",
+      "mean_abs_shap": 1.7244276151689981
+    },
+    {
+      "feature": "num__A7_Score",
+      "mean_abs_shap": 1.5929007287317327
+    },
+    {
+      "feature": "num__A9_Score",
+      "mean_abs_shap": 1.5811273367876069
+    },
+    {
+      "feature": "num__A10_Score",
+      "mean_abs_shap": 1.4303001328323108
+    },
+    {
+      "feature": "num__A6_Score",
+      "mean_abs_shap": 1.4001629824730517
+    },
+    {
+      "feature": "num__A8_Score",
+      "mean_abs_shap": 1.3974873296892412
+    },
+    {
+      "feature": "num__A2_Score",
+      "mean_abs_shap": 1.37377021698728
+    },
+    {
+      "feature": "num__A3_Score",
+      "mean_abs_shap": 1.3512390693874945
+    },
+    {
+      "feature": "num__A1_Score",
+      "mean_abs_shap": 1.3251601920594072
+    },
+    {
+      "feature": "num__age",
+      "mean_abs_shap": 0.028955481495682465
+    },
+    {
+      "feature": "cat__austim_no",
+      "mean_abs_shap": 0.009706221393786057
+    },
+    {
+      "feature": "cat__gender_f",
+      "mean_abs_shap": 0.0087621316045785
+    },
+    {
+      "feature": "cat__austim_yes",
+      "mean_abs_shap": 0.006890124031311617
+    },
+    {
+      "feature": "cat__used_app_before_no",
+      "mean_abs_shap": 0.005152805143150956
+    }
+  ],
+  "dataset_info": {
+    "name": "Autism Screening Adult Data Set (AQ-10 Adult)",
+    "total_records": 704,
+    "train_records": 450,
+    "val_records": 113,
+    "test_records": 141
+  }
+}
